@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/BayBreezy/strapi-plugin-email-designer-5/compare/v0.1.1...v0.1.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **security:** require users-permissions email template permissions for core email routes ([99fc5ad](https://github.com/BayBreezy/strapi-plugin-email-designer-5/commit/99fc5adb5ff052a9e7c529bd42d31e37a68c2c9a))
+
 ## [0.1.1](https://github.com/BayBreezy/strapi-plugin-email-designer-5/compare/v0.1.0...v0.1.1) (2026-12-17)
 
 
