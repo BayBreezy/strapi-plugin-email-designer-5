@@ -12,6 +12,27 @@ export const adminPolicies = [
   },
 ];
 
+/**
+ * The core email routes read and write the users-permissions email templates, so on top of the
+ * plugin permission they also require the users-permissions permissions that Strapi itself
+ * enforces for the same data. Saving needs read as well because the editor loads the template first.
+ */
+const usersPermissionsEmailRead = "plugin::users-permissions.email-templates.read";
+const usersPermissionsEmailUpdate = "plugin::users-permissions.email-templates.update";
+
+export const coreEmailReadPolicies = [
+  ...adminPolicies,
+  { name: "admin::hasPermissions", config: { actions: [usersPermissionsEmailRead] } },
+];
+
+export const coreEmailUpdatePolicies = [
+  ...adminPolicies,
+  {
+    name: "admin::hasPermissions",
+    config: { actions: [usersPermissionsEmailRead, usersPermissionsEmailUpdate] },
+  },
+];
+
 export default {
   // Admin dashboard only routes (require an authenticated admin with the plugin permission)
   admin: {
@@ -63,13 +84,13 @@ export default {
         method: "GET",
         path: "/core/:coreEmailType",
         handler: "designer.getCoreEmailType",
-        config: { policies: adminPolicies },
+        config: { policies: coreEmailReadPolicies },
       },
       {
         method: "POST",
         path: "/core/:coreEmailType",
         handler: "designer.saveCoreEmailType",
-        config: { policies: adminPolicies },
+        config: { policies: coreEmailUpdatePolicies },
       },
       {
         method: "GET",

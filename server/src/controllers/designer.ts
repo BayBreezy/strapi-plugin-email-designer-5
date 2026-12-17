@@ -368,6 +368,11 @@ const controller = ({ strapi }: { strapi: Core.Strapi }) => ({
       name: "users-permissions",
     });
 
+    const { subject, message } = ctx.request.body ?? {};
+    if (typeof subject !== "string" || typeof message !== "string") {
+      return ctx.badRequest("Subject and message must be strings");
+    }
+
     const emailsConfig = await pluginStore.get({ key: "email" });
     const config = strapi.plugin(configImport.pluginName).services.config.getConfig();
 
@@ -375,8 +380,8 @@ const controller = ({ strapi }: { strapi: Core.Strapi }) => ({
       ...emailsConfig[pluginStoreEmailKey],
       options: {
         ...(emailsConfig[pluginStoreEmailKey] ? emailsConfig[pluginStoreEmailKey].options : {}),
-        message: ctx.request.body.message.replace(/{{/g, "<%").replace(/}}/g, "%>"),
-        object: ctx.request.body.subject.replace(/{{/g, "<%").replace(/}}/g, "%>"),
+        message: message.replace(/{{/g, "<%").replace(/}}/g, "%>"),
+        object: subject.replace(/{{/g, "<%").replace(/}}/g, "%>"),
         // TODO: from: ctx.request.from,
         // TODO: response_email: ctx.request.response_email,
       },

@@ -48,9 +48,9 @@ const DesignerTabsContainer = ({
     if (selected === "text" && !bodyText && templateData?.bodyHtml) {
       // Generate text from HTML if bodyText is empty
       emailEditorRef.current?.editor?.exportHtml((data: any) => {
-        const tempDiv = document.createElement("div");
-        tempDiv.innerHTML = data.html;
-        onBodyTextChange(tempDiv.textContent || tempDiv.innerText || "");
+        // DOMParser does not run scripts or load resources, unlike assigning to innerHTML
+        const doc = new DOMParser().parseFromString(data.html ?? "", "text/html");
+        onBodyTextChange(doc.body.textContent ?? "");
       });
     }
   };

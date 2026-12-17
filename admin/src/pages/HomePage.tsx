@@ -1,4 +1,4 @@
-import { Layouts, Page, useNotification } from "@strapi/admin/strapi-admin";
+import { Layouts, Page, useNotification, useRBAC } from "@strapi/admin/strapi-admin";
 import { Box, Button, Divider, Searchbar, SearchForm, Tabs, Tooltip } from "@strapi/design-system";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -17,6 +17,11 @@ const HomePage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("customEmailTemplates");
   const { toggleNotification } = useNotification();
+  // The core emails are the users-permissions templates, so they need its permissions too
+  const { allowedActions: coreEmailActions } = useRBAC({
+    read: [{ action: "plugin::users-permissions.email-templates.read", subject: null }],
+  });
+  const canSeeCoreEmails = !!coreEmailActions.canRead;
 
   const init = useCallback(async (search?: string) => {
     const data = await getTemplatesData(search);
@@ -86,7 +91,9 @@ const HomePage = () => {
             <Tabs.Trigger value="customEmailTemplates">
               {translate("emailTypes.custom.tab.label")}
             </Tabs.Trigger>
-            <Tabs.Trigger value="coreEmailTemplates">{translate("emailTypes.core.tab.label")}</Tabs.Trigger>
+            {canSeeCoreEmails && (
+              <Tabs.Trigger value="coreEmailTemplates">{translate("emailTypes.core.tab.label")}</Tabs.Trigger>
+            )}
           </Tabs.List>
           <Tabs.Content
             style={{ borderBottomRightRadius: "6px", borderBottomLeftRadius: "6px" }}
@@ -108,12 +115,14 @@ const HomePage = () => {
             </Box>
             <CustomEmailTable reload={init} data={searchResults} />
           </Tabs.Content>
-          <Tabs.Content
-            style={{ borderBottomRightRadius: "6px", borderBottomLeftRadius: "6px" }}
-            value="coreEmailTemplates"
-          >
-            <CoreEmailTable />
-          </Tabs.Content>
+          {canSeeCoreEmails && (
+            <Tabs.Content
+              style={{ borderBottomRightRadius: "6px", borderBottomLeftRadius: "6px" }}
+              value="coreEmailTemplates"
+            >
+              <CoreEmailTable />
+            </Tabs.Content>
+          )}
         </Tabs.Root>
         <div style={{ paddingBottom: "20px" }}></div>
       </Layouts.Content>
