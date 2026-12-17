@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/BayBreezy/strapi-plugin-email-designer-5/compare/v0.1.0...v0.1.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **security:** enforce admin permission check on all admin routes ([cf9bbee](https://github.com/BayBreezy/strapi-plugin-email-designer-5/commit/cf9bbeec52fac1cbdcef12f1776842c0a66d43a3))
+
 # [0.1.0](https://github.com/BayBreezy/strapi-plugin-email-designer-5/compare/v0.0.10...v0.1.0) (2026-11-27)
 
 
