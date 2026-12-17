@@ -92,7 +92,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@semantic-release/changelog": "^7.0.0",
-    "@semantic-release/git": "^11.0.1",
+    "@semantic-release/git": "^12.0.0",
     "@strapi/sdk-plugin": "^6.1.1",
     "@strapi/strapi": "^5.67.0",
     "@strapi/typescript-utils": "^5.67.0",
