@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/BayBreezy/strapi-plugin-email-designer-5/compare/v0.1.3...v0.1.4) (2026-12-22)
+
+
+### Bug Fixes
+
+* return 404 when duplicating a missing template ([#77](https://github.com/BayBreezy/strapi-plugin-email-designer-5/issues/77)) ([c4c5ff4](https://github.com/BayBreezy/strapi-plugin-email-designer-5/commit/c4c5ff45a8114567584146ad6806a198eb161a6c))
+
 ## [0.1.3](https://github.com/BayBreezy/strapi-plugin-email-designer-5/compare/v0.1.2...v0.1.3) (2026-12-22)
 
 
