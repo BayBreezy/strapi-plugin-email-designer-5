@@ -194,18 +194,21 @@ const controller = ({ strapi }: { strapi: Core.Strapi }) => ({
       return ctx.badRequest("No source template Id given");
     }
 
-    const { __v, _id, id, documentId, updatedAt, createdAt, ...toClone } = await strapi
+    const source = await strapi
       .plugin(configImport.pluginName)
       .service("template")
       .findOne({ id: ctx.params.sourceTemplateId });
 
-    if (toClone) {
-      return strapi
-        .plugin(configImport.pluginName)
-        .service("template")
-        .create({ ...toClone, name: `${toClone.name} copy`, templateReferenceId: null });
+    if (!source) {
+      return ctx.notFound("Template not found");
     }
-    return null;
+
+    const { __v, _id, id, documentId, updatedAt, createdAt, ...toClone } = source;
+
+    return strapi
+      .plugin(configImport.pluginName)
+      .service("template")
+      .create({ ...toClone, name: `${toClone.name} copy`, templateReferenceId: null });
   },
 
   /**
