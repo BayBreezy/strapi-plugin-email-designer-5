@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/BayBreezy/strapi-plugin-email-designer-5/compare/v0.1.2...v0.1.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* generate new documentId when duplicating template ([#76](https://github.com/BayBreezy/strapi-plugin-email-designer-5/issues/76)) ([ca63702](https://github.com/BayBreezy/strapi-plugin-email-designer-5/commit/ca63702ef5f7c24e1585b9151310bd13b801d1a1))
+
 ## [0.1.2](https://github.com/BayBreezy/strapi-plugin-email-designer-5/compare/v0.1.1...v0.1.2) (2026-12-17)
 
 
